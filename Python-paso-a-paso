@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Paso a Paso</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 text-gray-900">
+
+    <!-- HEADER -->
+    <header class="bg-blue-600 text-white text-center py-6 shadow-lg">
+        <h1 class="text-4xl font-bold">Python Paso a Paso 🐍</h1>
+        <p class="text-lg mt-2">Creado por <strong>Leonardo Daniel</strong></p>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="max-w-4xl mx-auto p-6">
+
+        <!-- Selector de niveles -->
+        <h2 class="text-2xl font-semibold text-center mb-6">Selecciona tu nivel de aprendizaje</h2>
+
+        <div class="grid md:grid-cols-3 gap-6 text-center">
+            <a href="facil.html" class="bg-green-500 hover:bg-green-600 text-white p-6 rounded-xl shadow-lg transition transform hover:scale-105">
+                Nivel Fácil 🟢
+            </a>
+            <a href="intermedio.html" class="bg-yellow-500 hover:bg-yellow-600 text-white p-6 rounded-xl shadow-lg transition transform hover:scale-105">
+                Nivel Intermedio 🟡
+            </a>
+            <a href="dificil.html" class="bg-red-500 hover:bg-red-600 text-white p-6 rounded-xl shadow-lg transition transform hover:scale-105">
+                Nivel Difícil 🔴
+            </a>
+        </div>
+
+        <!-- CHATBOT -->
+        <section class="mt-14 bg-white p-6 rounded-xl shadow-lg">
+            <h2 class="text-2xl font-bold mb-4 text-blue-700">🤖 ChatGPT — Asistente Python</h2>
+            <p class="text-gray-700 mb-4">
+                Pregúntame cualquier duda sobre Python, ejercicios o cómo avanzar de nivel.
+            </p>
+
+            <!-- Área del chat -->
+            <div id="chat" class="h-64 overflow-y-auto border border-gray-300 rounded p-3 bg-gray-50 mb-4"></div>
+
+            <!-- Input y botón -->
+            <div class="flex gap-2">
+                <input id="userInput" 
+                       class="flex-1 border rounded p-2" 
+                       placeholder="Escribe tu pregunta…">
+                <button onclick="enviarMensaje()" 
+                        class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded">
+                    Enviar
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center text-sm text-gray-500 mt-12 pb-4">
+        © 2025 Python Paso a Paso — Leonardo Daniel
+    </footer>
+
+    <!-- SCRIPT DEL CHATBOT -->
+    <script>
+        const API_KEY = "AQUI_VA_TU_API_KEY"; // ← REEMPLAZA ESTO
+
+        async function enviarMensaje() {
+            const input = document.getElementById("userInput");
+            const chat = document.getElementById("chat");
+            const mensaje = input.value.trim();
+            if (!mensaje) return;
+
+            // Mostrar mensaje del usuario
+            chat.innerHTML += `<p class='mb-2'><strong>Tú:</strong> ${mensaje}</p>`;
+            input.value = "";
+
+            // Llamada a la API
+            const respuesta = await fetch("https://api.openai.com/v1/chat/completions", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer " + API_KEY
+                },
+                body: JSON.stringify({
+                    model: "gpt-4o-mini",
+                    messages: [
+                        { role: "system", content: "Eres ChatGPT, experto en Python, explicas simple y ayudas a avanzar de nivel." },
+                        { role: "user", content: mensaje }
+                    ]
+                })
+            });
+
+            const data = await respuesta.json();
+            const texto = data.choices?.[0]?.message?.content || "Error al generar respuesta.";
+
+            // Mostrar respuesta del asistente
+            chat.innerHTML += `<p class='mb-2 text-blue-700'><strong>ChatGPT:</strong> ${texto}</p>`;
+            chat.scrollTop = chat.scrollHeight;
+        }
+    </script>
+
+</body>
+</html>
